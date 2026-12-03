@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>OmniBot-MCT · 工作台</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20260326d" />
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="sidebar">
+      <a class="brand-link" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="bm-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <rect x="5" y="14" width="22" height="10" rx="2.5" fill="none" stroke="url(#bm-grad)" stroke-width="1.6" />
+          <circle cx="11" cy="24" r="2.2" fill="url(#bm-grad)" />
+          <circle cx="21" cy="24" r="2.2" fill="url(#bm-grad)" />
+          <path d="M16 6v6M13 9h6" stroke="url(#bm-grad)" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="16" cy="6" r="1.6" fill="#38bdf8" />
+        </svg>
+        <div>
+          <div class="brand-title">衡准智测</div>
+          <div class="brand-sub">OmniBot-MCT</div>
+        </div>
+      </a>
+
+      <nav class="side-nav">
+        <div class="nav-label">工作台</div>
+        <button type="button" class="nav-item is-active" data-view="overview">总览</button>
+        <button type="button" class="nav-item" data-view="modeling">平台建模</button>
+        <button type="button" class="nav-item" data-view="calibration">传感器标定</button>
+        <button type="button" class="nav-item" data-view="testing">运动测试</button>
+        <button type="button" class="nav-item" data-view="diagnosis">诊断</button>
+        <button type="button" class="nav-item" data-view="report">报告</button>
+
+        <div class="nav-label">场景</div>
+        <button type="button" class="nav-item nav-scenario" data-scenario="baseline">基线漂移</button>
+        <button type="button" class="nav-item nav-scenario" data-scenario="odometry">里程计闭环</button>
+        <button type="button" class="nav-item nav-scenario" data-scenario="imu">IMU 标定</button>
+        <button type="button" class="nav-item nav-scenario" data-scenario="camera">相机内参</button>
+        <button type="button" class="nav-item nav-scenario" data-scenario="extrinsic">外参标定</button>
+        <button type="button" class="nav-item nav-scenario" data-scenario="timesync">时间同步</button>
+        <button type="button" class="nav-item nav-scenario" data-scenario="acceptance">验收对比</button>
+        <button type="button" class="nav-item nav-scenario" data-scenario="report">验收报告</button>
+      </nav>
+
+      <div class="side-footer">
+        <div class="side-meta">
+          <span id="ws-dot" class="status-dot"></span>
+          <span id="engine-tag">Sim-Source</span>
+        </div>
+        <button type="button" id="btn-demo" class="nav-item nav-muted">全部运行</button>
+        <button type="button" id="btn-reset" class="nav-item nav-muted">重置</button>
+        <a class="nav-item nav-muted" href="/">产品首页</a>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="view-title">总览</h1>
+          <span id="health-pill" class="health-pill">健康 --</span>
+        </div>
+        <div class="topbar-right">
+          <label class="platform-select">
+            <span>平台</span>
+            <select id="platform-select"></select>
+          </label>
+          <label class="slider-inline">
+            <span>噪声</span>
+            <output id="noise-val" class="mono">1.0×</output>
+            <input id="noise-slider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+          </label>
+          <label class="slider-inline">
+            <span>滑移</span>
+            <output id="slip-val" class="mono">0.2%</output>
+            <input id="slip-slider" type="range" min="0" max="1.0" step="0.05" value="0.2" />
+          </label>
+          <label class="seed-inline">
+            <span>种子</span>
+            <input id="seed-input" type="number" min="0" max="1000000" value="7" style="width:4.5rem" />
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- 总览 -->
+        <section id="view-overview" class="view is-active">
+          <div class="panel demo-stage-panel">
+            <div class="panel-header">
+              <h2>运行视图</h2>
+              <span id="demo-phase" class="code-tag">就绪</span>
+            </div>
+            <div id="demo-caption" class="demo-caption">名义参数下的直线与方形轨迹误差</div>
+            <div id="scenario-cards" class="scenario-cards"></div>
+            <div class="canvas-box demo-canvas-wrap">
+              <canvas id="demo-canvas" width="960" height="420"></canvas>
+            </div>
+            <div id="demo-timeline" class="demo-timeline"></div>
+            <div class="btn-row" style="margin-top:.35rem">
+              <button type="button" class="btn btn-primary" id="btn-run-scenario" disabled>运行</button>
+              <button type="button" class="btn btn-ghost" id="btn-demo-main">全部运行</button>
+              <button type="button" class="btn" data-jump="diagnosis">诊断</button>
+              <button type="button" class="btn" data-jump="report">报告</button>
+            </div>
+          </div>
+          <div class="panel-grid cols-overview" style="margin-top:.75rem">
+            <div class="stack">
+              <div class="panel">
+                <div class="panel-header"><h2>平台健康</h2><span id="ov-platform" class="code-tag">--</span></div>
+                <div class="kpi-row">
+                  <div class="kpi"><span>综合健康分</span><b id="kpi-health">--</b></div>
+                  <div class="kpi"><span>标定完成</span><b id="kpi-cal">--</b></div>
+                  <div class="kpi"><span>已应用</span><b id="kpi-applied">--</b></div>
+                  <div class="kpi"><span>模型版本</span><b id="kpi-ver">--</b></div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2>标定进度</h2></div>
+                <div id="ov-cal-list" class="cal-list"></div>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="panel">
+                <div class="panel-header"><h2>运动测试</h2></div>
+                <div id="ov-test-list" class="test-list"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2>最近事件</h2></div>
+                <div id="ov-events" class="event-list muted">暂无事件</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 平台建模 -->
+        <section id="view-modeling" class="view">
+          <div class="panel-grid cols-2">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>参数编辑</h2>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm" id="btn-spec-reset">恢复预设</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="btn-spec-save">保存到平台</button>
+                </div>
+              </div>
+              <div class="form-grid" id="spec-form"></div>
+              <div class="panel-header" style="margin-top:.4rem"><h2>传感器挂载</h2></div>
+              <div id="sensor-chips" class="sensor-chips"></div>
+            </div>
+            <div class="stack">
+              <div class="panel">
+                <div class="panel-header"><h2>派生指标</h2><span id="derived-label" class="code-tag">--</span></div>
+                <div id="derived-kv" class="kv-list"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header">
+                  <h2>运动学预览</h2>
+                  <div class="btn-row">
+                    <select id="preview-case" class="btn btn-sm" style="appearance:auto">
+                      <option value="straight">直线</option>
+                      <option value="spin">原地旋转</option>
+                      <option value="square" selected>方形</option>
+                      <option value="figure8">8 字</option>
+                    </select>
+                    <button type="button" class="btn btn-sm btn-primary" id="btn-analyze">分析</button>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-field"><label>线速度 v (m/s)</label><input id="ik-v" type="number" step="0.1" value="0.5" /></div>
+                  <div class="form-field"><label>角速度 w (rad/s)</label><input id="ik-w" type="number" step="0.1" value="0.3" /></div>
+                  <div class="form-field"><label>横向速度 vy (m/s)</label><input id="ik-vy" type="number" step="0.1" value="0.0" /></div>
+                </div>
+                <div id="ik-result" class="summary-box muted">等待分析</div>
+                <div class="canvas-box"><canvas id="preview-canvas" width="560" height="320"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 传感器标定 -->
+        <section id="view-calibration" class="view">
+          <div class="panel-grid cols-2">
+            <div class="panel">
+              <div class="panel-header"><h2>标定项目</h2></div>
+              <div id="cal-list" class="cal-list"></div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="btn-cal-run">运行标定</button>
+                <button type="button" class="btn" id="btn-cal-apply">应用到平台</button>
+                <button type="button" class="btn btn-ghost" id="btn-cal-revoke">撤销应用</button>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2 id="cal-title">标定结果</h2>
+                  <span id="cal-verdict" class="badge na">未执行</span>
+                </div>
+                <div id="cal-summary" class="summary-box muted">尚未标定</div>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead><tr><th>参数</th><th>估计值</th><th>真值</th><th>1σ</th><th>误差%</th></tr></thead>
+                    <tbody id="cal-params"></tbody>
+                  </table>
+                </div>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead><tr><th>质量检查</th><th>实测</th><th>阈值</th><th>结论</th></tr></thead>
+                    <tbody id="cal-checks"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2>可视化</h2></div>
+                <div class="canvas-box"><canvas id="cal-canvas" width="640" height="360"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 运动测试 -->
+        <section id="view-testing" class="view">
+          <div class="panel-grid cols-2">
+            <div class="stack">
+              <div class="panel">
+                <div class="panel-header"><h2>测试控制</h2></div>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label>用例</label>
+                    <select id="test-case">
+                      <option value="straight">直线 5 m</option>
+                      <option value="spin">原地旋转 360°</option>
+                      <option value="square">方形 2 m × 2 m</option>
+                      <option value="figure8">8 字轨迹</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label>重复次数</label>
+                    <input id="test-repeats" type="number" min="1" max="20" value="1" />
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn" id="btn-test-nominal">名义参数测试</button>
+                  <button type="button" class="btn" id="btn-test-cal">标定后测试</button>
+                  <button type="button" class="btn btn-primary" id="btn-test-compare">对比测试</button>
+                  <button type="button" class="btn btn-ghost" id="btn-live-start">实时遥测</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="btn-live-stop">停止</button>
+                </div>
+                <div id="test-list" class="test-list"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-header"><h2>指标</h2><span id="test-verdict" class="badge na">未执行</span></div>
+                <div class="table-wrap">
+                  <table class="data">
+                    <thead><tr><th>指标</th><th>名义</th><th>标定后</th><th>阈值</th></tr></thead>
+                    <tbody id="test-metrics"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2>轨迹对比 / 实时遥测</h2><span id="live-tag" class="code-tag">idle</span></div>
+              <div class="canvas-box"><canvas id="test-canvas" width="640" height="480"></canvas></div>
+              <div class="kpi-row" style="margin-top:.2rem">
+                <div class="kpi"><span>时间</span><b id="live-t" class="mono">--</b></div>
+                <div class="kpi"><span>线速度</span><b id="live-v" class="mono">--</b></div>
+                <div class="kpi"><span>角速度</span><b id="live-w" class="mono">--</b></div>
+                <div class="kpi"><span>陀螺 Z</span><b id="live-gyro" class="mono">--</b></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 诊断 -->
+        <section id="view-diagnosis" class="view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>诊断结果</h2>
+              <button type="button" class="btn btn-sm" id="btn-diag-refresh">刷新</button>
+            </div>
+            <div id="findings" class="findings muted">暂无结果</div>
+          </div>
+        </section>
+
+        <!-- 报告导出 -->
+        <section id="view-report" class="view">
+          <div class="panel-grid cols-2">
+            <div class="panel">
+              <div class="panel-header"><h2>报告与参数</h2></div>
+              <div class="btn-row">
+                <a class="btn btn-primary" id="btn-open-report" href="#" target="_blank" rel="noopener">验收报告</a>
+                <button type="button" class="btn" data-export="json">JSON</button>
+                <button type="button" class="btn" data-export="yaml">YAML</button>
+                <button type="button" class="btn" data-export="urdf">URDF</button>
+              </div>
+              <div class="panel-header" style="margin-top:.5rem"><h2>模型版本</h2>
+                <button type="button" class="btn btn-sm" id="btn-save-version">保存版本</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead><tr><th>版本</th><th>时间</th><th>说明</th></tr></thead>
+                  <tbody id="version-list"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header"><h2>导出预览</h2><span id="export-fmt" class="code-tag">json</span></div>
+              <pre id="export-preview" class="summary-box mono" style="white-space:pre-wrap;max-height:28rem;overflow:auto;font-size:12px">—</pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer-bar">
+        <div class="metric-box"><span class="metric-name">平台</span><span id="m-platform" class="metric-num">--</span></div>
+        <div class="metric-box"><span class="metric-name">健康分</span><span id="m-health" class="metric-num highlight">--</span></div>
+        <div class="metric-box"><span class="metric-name">标定完成</span><span id="m-cal" class="metric-num">--</span></div>
+        <div class="metric-box"><span class="metric-name">已应用</span><span id="m-applied" class="metric-num">--</span></div>
+        <div class="metric-box"><span class="metric-name">最近结果</span><span id="m-last" class="metric-num">--</span></div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js?v=20260326d"></script>
+</body>
+</html>

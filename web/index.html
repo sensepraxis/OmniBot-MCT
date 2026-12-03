@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniBot-MCT · 衡准智测</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="stylesheet" href="/static/landing.css?v=20260326d" />
+</head>
+<body class="lp-scope">
+  <div class="lp-backdrop" aria-hidden="true"></div>
+
+  <header class="lp-header">
+    <div class="lp-brand">
+      <svg class="lp-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="bm-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2dd4bf" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+        </defs>
+        <rect x="5" y="14" width="22" height="10" rx="2.5" fill="none" stroke="url(#bm-grad)" stroke-width="1.6" />
+        <circle cx="11" cy="24" r="2.2" fill="url(#bm-grad)" />
+        <circle cx="21" cy="24" r="2.2" fill="url(#bm-grad)" />
+        <path d="M16 6v6M13 9h6" stroke="url(#bm-grad)" stroke-width="1.7" stroke-linecap="round" />
+        <circle cx="16" cy="6" r="1.6" fill="#38bdf8" />
+      </svg>
+      <div>
+        <div class="lp-brand-cn">衡准智测</div>
+        <div class="lp-brand-en">OmniBot-MCT</div>
+      </div>
+    </div>
+    <a class="lp-link-btn" href="/console">进入工作台</a>
+  </header>
+
+  <section class="lp-hero">
+    <div class="lp-hero-glow" aria-hidden="true"></div>
+    <div class="lp-hero-grid">
+      <div>
+        <div class="lp-pill">
+          <span class="lp-pill-dot"></span>
+          建模 · 标定 · 测试 · 报告
+        </div>
+        <h1 class="lp-h1">
+          <span class="lp-gradient-text">把底盘建清楚</span>
+          <span>把传感器标准、测准</span>
+        </h1>
+        <p class="lp-lead">
+          服务机器人移动平台建模、传感器标定、运动测试与验收报告一体化工作台。
+        </p>
+        <div class="lp-cta-row">
+          <a class="lp-cta-primary" href="/console">
+            进入工作台
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="lp-cta-ghost" href="#modules">产品能力</a>
+        </div>
+      </div>
+
+      <div class="lp-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 560 400" class="lp-hero-svg">
+          <defs>
+            <radialGradient id="hi-halo" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="hi-halo-2" cx="70%" cy="70%" r="45%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="hi-edge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.5" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.25" />
+            </linearGradient>
+            <linearGradient id="hi-bar" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2dd4bf" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="280" cy="190" rx="260" ry="170" fill="url(#hi-halo)" />
+          <ellipse cx="420" cy="300" rx="120" ry="70" fill="url(#hi-halo-2)" />
+          <rect x="70" y="48" width="420" height="304" rx="18" fill="#0a0f16" stroke="url(#hi-edge)" stroke-width="1.4" />
+          <rect x="70" y="48" width="420" height="44" rx="18" fill="#0d141e" />
+          <rect x="70" y="78" width="420" height="14" fill="#0d141e" />
+          <circle cx="94" cy="70" r="4" fill="#2dd4bf" opacity="0.9" />
+          <text x="110" y="74" font-size="13" fill="#9fd4cf" font-family="system-ui,sans-serif">OmniBot-MCT · 标定质量面板</text>
+
+          <g class="hi-float">
+            <rect x="100" y="120" width="150" height="90" rx="8" fill="#101820" stroke="#1f2a38" />
+            <path d="M118 185 L130 150 L155 170 L175 130 L210 185" fill="none" stroke="#2dd4bf" stroke-width="1.8" />
+            <circle cx="175" cy="130" r="3" fill="#38bdf8" />
+            <text x="112" y="140" font-size="10" fill="#7a8a99" font-family="system-ui,sans-serif">轨迹对比</text>
+          </g>
+
+          <text x="280" y="130" font-size="12" fill="#9aa8b5" font-family="system-ui,sans-serif">重投影误差</text>
+          <rect x="280" y="138" width="170" height="8" rx="4" fill="#1a2330" />
+          <rect x="280" y="138" width="48" height="8" rx="4" fill="url(#hi-bar)" />
+          <text x="458" y="146" font-size="11" fill="#2dd4bf" font-family="ui-monospace,monospace">0.41px</text>
+
+          <text x="280" y="174" font-size="12" fill="#9aa8b5" font-family="system-ui,sans-serif">里程计 ATE</text>
+          <rect x="280" y="182" width="170" height="8" rx="4" fill="#1a2330" />
+          <rect x="280" y="182" width="62" height="8" rx="4" fill="#38bdf8" />
+          <text x="458" y="190" font-size="11" fill="#38bdf8" font-family="ui-monospace,monospace">0.04m</text>
+
+          <text x="280" y="218" font-size="12" fill="#9aa8b5" font-family="system-ui,sans-serif">时间同步偏移</text>
+          <rect x="280" y="226" width="170" height="8" rx="4" fill="#1a2330" />
+          <rect x="280" y="226" width="95" height="8" rx="4" fill="#2dd4bf" />
+          <text x="458" y="234" font-size="11" fill="#2dd4bf" font-family="ui-monospace,monospace">30ms</text>
+
+          <rect x="96" y="280" width="368" height="48" rx="12" fill="#101820" stroke="#1f2a38" />
+          <text x="116" y="309" font-size="13" fill="#c7d4e0" font-family="system-ui,sans-serif">
+            建模 → 标定 → 测试 → 报告
+          </text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules" class="lp-section">
+    <div class="lp-section-head">
+      <p class="lp-eyebrow">产品能力</p>
+      <h2>建模 · 标定 · 测试一体化</h2>
+      <p class="lp-section-desc">
+        Modeling · Calibration · Testing
+      </p>
+    </div>
+
+    <div class="lp-cards">
+      <article class="lp-card">
+        <span class="lp-badge">建模</span>
+        <span class="lp-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="9" width="16" height="8" rx="2"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>
+        </span>
+        <h3>移动平台参数化建模</h3>
+        <p>差速 / 阿克曼 / 麦轮全向三类底盘模板，导出 JSON · YAML · URDF。</p>
+        <span class="lp-card-line" aria-hidden="true"></span>
+      </article>
+
+      <article class="lp-card">
+        <span class="lp-badge">标定</span>
+        <span class="lp-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2" stroke-linecap="round"/></svg>
+        </span>
+        <h3>多传感器标定</h3>
+        <p>里程计 · IMU · 相机内参 · 激光 / 相机外参 · 时间同步，含质量检查。</p>
+        <span class="lp-card-line" aria-hidden="true"></span>
+      </article>
+
+      <article class="lp-card">
+        <span class="lp-badge">测试</span>
+        <span class="lp-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18l4-8 4 4 4-8 4 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>标准运动测试套件</h3>
+        <p>直线 · 原地旋转 · 方形 · 8 字轨迹，标定前后对比，量化改善倍数。</p>
+        <span class="lp-card-line" aria-hidden="true"></span>
+      </article>
+
+      <article class="lp-card">
+        <span class="lp-badge">诊断</span>
+        <span class="lp-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>异常诊断</h3>
+        <p>基于轮径差、零偏、外参偏移与时间滞后输出诊断结论。</p>
+        <span class="lp-card-line" aria-hidden="true"></span>
+      </article>
+
+      <article class="lp-card">
+        <span class="lp-badge">报告</span>
+        <span class="lp-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M9 12h6M9 16h4" stroke-linecap="round"/></svg>
+        </span>
+        <h3>验收报告</h3>
+        <p>自动生成轨迹对比、参数追溯与合格判定报告。</p>
+        <span class="lp-card-line" aria-hidden="true"></span>
+      </article>
+
+      <article class="lp-card">
+        <span class="lp-badge">场景</span>
+        <span class="lp-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 6-12 6V6z" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>分场景运行</h3>
+        <p>基线漂移、里程计闭环、IMU / 相机 / 外参等场景独立执行与回放。</p>
+        <span class="lp-card-line" aria-hidden="true"></span>
+      </article>
+    </div>
+  </section>
+
+  <section class="lp-section">
+    <div class="lp-section-head">
+      <p class="lp-eyebrow">工作流</p>
+      <h2>从建模到验收，一条闭环</h2>
+    </div>
+    <div class="lp-pipeline">
+      <div class="lp-card lp-pipe">
+        <span class="lp-icon">①</span>
+        <h4>平台建模</h4>
+        <p>配置底盘参数与传感器挂载。</p>
+      </div>
+      <div class="lp-card lp-pipe">
+        <span class="lp-icon">②</span>
+        <h4>传感器标定</h4>
+        <p>完成标定并通过质量检查后应用。</p>
+      </div>
+      <div class="lp-card lp-pipe">
+        <span class="lp-icon">③</span>
+        <h4>运动测试</h4>
+        <p>标定前后轨迹对比与指标评估。</p>
+      </div>
+      <div class="lp-card lp-pipe">
+        <span class="lp-icon">④</span>
+        <h4>报告交付</h4>
+        <p>导出参数包与验收报告。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-section lp-cta-section">
+    <div class="lp-card lp-cta-panel">
+      <div class="lp-hero-glow" aria-hidden="true"></div>
+      <h2>开始<span class="lp-gradient-text">标定与验收</span></h2>
+      <p>在工作台完成建模、标定、测试与报告导出。</p>
+      <a class="lp-cta-primary" href="/console">
+        进入工作台
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="lp-footer">
+    <div class="lp-footer-inner">
+      <div class="lp-brand">
+        <svg class="lp-mark lp-mark-sm" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="5" y="14" width="22" height="10" rx="2.5" fill="none" stroke="#2dd4bf" stroke-width="1.6" />
+          <circle cx="11" cy="24" r="2.2" fill="#2dd4bf" />
+          <circle cx="21" cy="24" r="2.2" fill="#38bdf8" />
+        </svg>
+        <span>衡准智测 · OmniBot-MCT</span>
+      </div>
+      <p>服务机器人移动平台建模与传感器标定测试系统</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+[
+  {
+    "spec": {
+      "id": "MCT-D1",
+      "name": "MCT-D1 差速服务底盘",
+      "chassis_type": "diff",
+      "wheel_radius_m": 0.075,
+      "track_width_m": 0.40,
+      "wheelbase_m": 0.30,
+      "gear_ratio": 20.0,
+      "encoder_cpr": 1024,
+      "mass_kg": 35.0,
+      "length_m": 0.55,
+      "width_m": 0.46,
+      "max_speed_mps": 1.0,
+      "max_yaw_rate_rps": 1.5,
+      "max_steer_deg": 32.0,
+      "sensors": [
+        {"id": "imu_base", "kind": "imu", "name": "底盘 IMU", "x": 0.0, "y": 0.0, "z": 0.10, "yaw_deg": 0.0},
+        {"id": "lidar_front", "kind": "lidar", "name": "前向 2D 激光雷达", "x": 0.15, "y": 0.0, "z": 0.25, "yaw_deg": 0.0},
+        {"id": "cam_front", "kind": "camera", "name": "前向 RGB 相机", "x": 0.20, "y": 0.0, "z": 0.90, "yaw_deg": 0.0},
+        {"id": "odom_wheel", "kind": "odom", "name": "轮速编码器", "x": 0.0, "y": 0.0, "z": 0.0, "yaw_deg": 0.0}
+      ]
+    },
+    "truth": {
+      "wheel_scale_l": 1.006,
+      "wheel_scale_r": 0.995,
+      "track_scale": 1.030,
+      "gyro_bias_dps": [0.12, -0.07, 0.20],
+      "imu_odom_offset_ms": 32.0,
+      "mount_offsets": {"lidar_front": [0.012, 0.009, 1.8], "cam_front": [-0.008, -0.006, -2.1]}
+    }
+  },
+  {
+    "spec": {
+      "id": "MCT-A1",
+      "name": "MCT-A1 阿克曼巡检底盘",
+      "chassis_type": "ackermann",
+      "wheel_radius_m": 0.10,
+      "track_width_m": 0.62,
+      "wheelbase_m": 0.80,
+      "gear_ratio": 15.0,
+      "encoder_cpr": 2048,
+      "mass_kg": 120.0,
+      "length_m": 1.10,
+      "width_m": 0.75,
+      "max_speed_mps": 2.0,
+      "max_yaw_rate_rps": 1.2,
+      "max_steer_deg": 30.0,
+      "sensors": [
+        {"id": "imu_base", "kind": "imu", "name": "底盘 IMU", "x": 0.0, "y": 0.0, "z": 0.15, "yaw_deg": 0.0},
+        {"id": "lidar_front", "kind": "lidar", "name": "前向 2D 激光雷达", "x": 0.45, "y": 0.0, "z": 0.30, "yaw_deg": 0.0},
+        {"id": "cam_front", "kind": "camera", "name": "前向 RGB 相机", "x": 0.50, "y": 0.0, "z": 1.10, "yaw_deg": 0.0},
+        {"id": "odom_wheel", "kind": "odom", "name": "后轮编码器", "x": -0.40, "y": 0.0, "z": 0.0, "yaw_deg": 0.0}
+      ]
+    },
+    "truth": {
+      "wheel_scale_l": 1.004,
+      "wheel_scale_r": 0.997,
+      "track_scale": 1.020,
+      "gyro_bias_dps": [0.09, 0.05, -0.15],
+      "imu_odom_offset_ms": 24.0,
+      "mount_offsets": {"lidar_front": [0.008, -0.010, -1.2], "cam_front": [0.006, 0.011, 1.6]}
+    }
+  },
+  {
+    "spec": {
+      "id": "MCT-M1",
+      "name": "MCT-M1 麦轮全向配送底盘",
+      "chassis_type": "omni",
+      "wheel_radius_m": 0.0762,
+      "track_width_m": 0.48,
+      "wheelbase_m": 0.42,
+      "gear_ratio": 19.0,
+      "encoder_cpr": 1024,
+      "mass_kg": 60.0,
+      "length_m": 0.70,
+      "width_m": 0.62,
+      "max_speed_mps": 1.2,
+      "max_yaw_rate_rps": 1.8,
+      "max_steer_deg": 32.0,
+      "sensors": [
+        {"id": "imu_base", "kind": "imu", "name": "底盘 IMU", "x": 0.0, "y": 0.0, "z": 0.12, "yaw_deg": 0.0},
+        {"id": "lidar_front", "kind": "lidar", "name": "前向 2D 激光雷达", "x": 0.28, "y": 0.0, "z": 0.22, "yaw_deg": 0.0},
+        {"id": "cam_front", "kind": "camera", "name": "前向 RGB 相机", "x": 0.30, "y": 0.0, "z": 0.80, "yaw_deg": 0.0},
+        {"id": "odom_wheel", "kind": "odom", "name": "四轮编码器", "x": 0.0, "y": 0.0, "z": 0.0, "yaw_deg": 0.0}
+      ]
+    },
+    "truth": {
+      "wheel_scale_l": 1.008,
+      "wheel_scale_r": 0.993,
+      "track_scale": 1.025,
+      "gyro_bias_dps": [-0.10, 0.08, 0.11],
+      "imu_odom_offset_ms": 28.0,
+      "mount_offsets": {"lidar_front": [-0.007, 0.012, 2.4], "cam_front": [0.010, -0.005, -1.7]}
+    }
+  }
+]
